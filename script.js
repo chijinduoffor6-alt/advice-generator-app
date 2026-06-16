@@ -1,7 +1,6 @@
 const adviceId = document.querySelector('.advice-id');
 const adviceText = document.querySelector('.advice-text');
 const diceButton = document.querySelector('.dice-button');
-const dividerImage = document.querySelector('.divider img');
 
 const API_URL = 'https://api.adviceslip.com/advice';
 
@@ -30,15 +29,6 @@ async function fetchAdvice() {
   }
 }
 
-function updateDivider() {
-  const small = window.matchMedia('(max-width: 767px)').matches;
-  dividerImage.src = small ? 'images/pattern-divider-mobile.svg' : 'images/pattern-divider-desktop.svg';
-}
-
-window.addEventListener('load', () => {
-  updateDivider();
-  fetchAdvice();
-});
-window.addEventListener('resize', updateDivider);
+window.addEventListener('load', fetchAdvice);
 
 diceButton.addEventListener('click', fetchAdvice);

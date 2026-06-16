@@ -25,9 +25,13 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(circle at top, hsl(193, 38%, 16%), transparent 35%),
-              radial-gradient(circle at bottom, hsl(218, 23%, 24%), transparent 40%),
-              var(--background);
+  min-height: 100vh;
+  background-color: hsl(218, 23%, 16%);
+  background-image:
+    radial-gradient(circle at top, hsl(193, 38%, 16%), transparent 35%),
+    radial-gradient(circle at bottom, hsl(218, 23%, 24%), transparent 40%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 body::before {
@@ -64,10 +68,32 @@ body::before {
 }
 
 .divider {
-  display: block;
+  position: relative;
   width: 100%;
   max-width: 282px;
+  height: 1px;
   margin: 32px auto 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.4), rgba(255,255,255,0.12));
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.22);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
 }
 
 .dice-button {
@@ -102,6 +128,10 @@ body::before {
   width: 24px;
   height: 24px;
   color: hsl(218, 23%, 16%);
+}
+
+.dice-button svg path {
+  fill: currentColor;
 }
 
 @media (min-width: 768px) {
